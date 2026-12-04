@@ -1,0 +1,651 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Theme tokens. Fresh Pastel (the approved look) is the default; the Bento block at the end of this file
+   redefines these under <html data-theme="bento">. Colours are "R G B" triplets read by tailwind.config.js. ---- */
+:root {
+  --c-brand-50: 255 241 241;
+  --c-brand-100: 255 224 225;
+  --c-brand-200: 255 196 199;
+  --c-brand-300: 255 148 152;
+  --c-brand-400: 242 85 93;
+  --c-brand-500: 229 35 45;
+  --c-brand-600: 201 26 36;
+  --c-brand-700: 164 20 29;
+  --c-brand-800: 127 15 23;
+  --c-brand-900: 94 11 17;
+  --c-ink-400: 98 107 120;
+  --c-ink-500: 76 85 97;
+  --c-ink-600: 54 61 70;
+  --c-ink-700: 38 44 52;
+  --c-ink: 22 26 32;
+  --c-pearl-100: 247 241 233;
+  --c-pearl-200: 240 230 218;
+  --c-pearl: 253 250 246;
+  --c-cement-50: 255 253 251;
+  --c-cement-100: 253 248 243;
+  --c-cement-200: 248 240 231;
+  --c-cement-300: 245 233 220;
+  --c-cement-400: 234 220 205;
+  --c-cement-500: 214 195 177;
+  --c-moon-50: 255 253 251;
+  --c-moon-100: 253 248 243;
+  --c-moon-200: 248 240 231;
+  --c-moon-300: 245 233 220;
+  --c-moon-400: 234 220 205;
+  --c-moon-500: 185 165 148;
+  --c-mint-50: 242 251 246;
+  --c-mint-100: 227 246 236;
+  --c-mint-200: 201 236 217;
+  --c-mint-300: 168 224 194;
+  --c-peach-50: 255 247 242;
+  --c-peach-100: 255 238 228;
+  --c-peach-200: 255 220 201;
+  --c-peach-300: 255 199 168;
+  --c-lilac-50: 248 246 255;
+  --c-lilac-100: 239 234 253;
+  --c-lilac-200: 220 211 248;
+  --c-lilac-300: 198 186 242;
+  --c-sky-50: 244 250 255;
+  --c-sky-100: 227 242 253;
+  --c-sky-200: 198 228 250;
+  --c-butter-50: 255 253 242;
+  --c-butter-100: 255 246 217;
+  --c-butter-200: 255 236 179;
+  --c-grey: 138 138 144;
+  --ff-display: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-sans: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --rad-2xl: 1rem;
+  --rad-3xl: 1.5rem;
+  --sh-lift: 0 2px 4px rgba(22,26,32,.04), 0 22px 44px -20px rgba(22,26,32,.26);
+  --sh-gloss: none;
+  --sh-red: 0 10px 22px -10px rgba(229,35,45,.6);
+  /* depth scale used by the default look: hairline edge, then three levels of soft layered shadow */
+  --e-line: rgba(22,26,32,.07);
+  --e-line-2: rgba(22,26,32,.13);
+  --e-sh-1: 0 1px 2px rgba(22,26,32,.05), 0 2px 8px -2px rgba(22,26,32,.05);
+  --e-sh-2: 0 1px 2px rgba(22,26,32,.04), 0 10px 24px -12px rgba(22,26,32,.15);
+  --e-sh-3: 0 2px 4px rgba(22,26,32,.04), 0 22px 44px -20px rgba(22,26,32,.26);
+  --e-red-glow: 0 10px 22px -10px rgba(229,35,45,.6);
+}
+
+/* Moonlight silver surfaces · charcoal text/dark panels · signal red used sparingly */
+:root { --red: #e5232d; --ink: #161a20; --silver: #cfd2d6; --ease: cubic-bezier(.22,1,.36,1); --snap: cubic-bezier(.76,0,.24,1); }
+html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+html:not(.lenis) { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  @apply bg-pearl font-sans text-ink antialiased;
+  overflow-x: clip;
+  background-image:
+    radial-gradient(1200px 620px at 85% -10%, rgba(226,228,231,.85), transparent 60%),
+    radial-gradient(900px 520px at -10% 28%, rgba(140,146,153,.30), transparent 60%),
+    radial-gradient(700px 420px at 100% 92%, rgba(229,35,45,.06), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: rgba(229,35,45,.2); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-24; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[.22em] text-brand-500; }
+  .eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+  .h-display { @apply font-display font-bold tracking-tight text-ink; text-wrap: balance; }
+
+  .metal { background: linear-gradient(135deg, #dfe1e4 0%, #b9bdc2 34%, #d6d9dc 50%, #a2a7ad 100%); }
+  .glass {
+    background: linear-gradient(145deg, rgba(222,225,228,.82), rgba(205,208,212,.5));
+    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(190,194,199,.8);
+    box-shadow: 0 1px 0 rgba(232,234,236,.8) inset, 0 12px 34px -16px rgba(29,33,38,.3);
+  }
+  .glass-dark {
+    background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 20px 40px -20px rgba(0,0,0,.6);
+  }
+  .gloss-card {
+    @apply relative overflow-hidden rounded-3xl shadow-gloss;
+    background: linear-gradient(180deg, #dfe2e5 0%, #cfd2d6 100%);
+    border: 1px solid rgba(29,33,38,.06);
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .gloss-card::before { content: ''; position: absolute; inset: 0 0 55% 0; pointer-events: none; z-index: 1; background: linear-gradient(180deg, rgba(236,238,240,.45), rgba(236,238,240,0)); border-radius: inherit; }
+  .gloss-card::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; z-index: 2; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(236,238,240,.55), transparent); transform: skewX(-18deg); transition: left .95s var(--ease); }
+  .gloss-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lift); }
+  .gloss-card:hover::after { left: 140%; }
+  /* pointer-follow glare (vars set by <Tilt>) */
+  .glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(236,238,240,.6), transparent 45%); mix-blend-mode: soft-light; }
+  .gloss-card:hover .glare { opacity: 1; }
+
+  .btn { @apply relative inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold; transition: transform .4s var(--ease), box-shadow .4s var(--ease), background-color .3s, color .3s, opacity .2s; -webkit-user-select: none; touch-action: manipulation; }
+  .btn:active { transform: scale(.96); }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; transform: none; }
+  .btn::after { content: ''; position: absolute; top: 0; left: -75%; width: 45%; height: 100%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(236,238,240,.5), transparent); transform: skewX(-20deg); transition: left .8s var(--ease); }
+  .btn:hover:not(:disabled)::after { left: 130%; }
+  .btn-primary { @apply text-white; background: linear-gradient(180deg, #f2555d 0%, #e5232d 48%, #bf1a23 100%); box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 0 rgba(0,0,0,.18) inset, 0 12px 26px -10px rgba(229,35,45,.7); }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 -2px 0 rgba(0,0,0,.18) inset, 0 18px 34px -12px rgba(229,35,45,.8); }
+  .btn-dark { @apply text-white; background: linear-gradient(180deg, #3b424a 0%, #1d2126 55%, #12151a 100%); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 12px 26px -12px rgba(29,33,38,.75); }
+  .btn-dark:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn-ghost { @apply glass text-ink; }
+  .btn-ghost:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+
+  .field { @apply w-full rounded-2xl border border-ink/10 bg-cement-50/80 px-4 py-3 text-sm text-ink placeholder:text-ink-400 shadow-[inset_0_1px_2px_rgba(29,33,38,.06)]; transition: border-color .25s, box-shadow .25s, background-color .25s; }
+  .field:focus { @apply border-brand-500 bg-cement-50 outline-none; box-shadow: 0 0 0 4px rgba(229,35,45,.13); }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-500; }
+  .chip { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold; }
+  .link-u { position: relative; }
+  .link-u::after { content: ''; position: absolute; left: 0; bottom: -3px; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+  .link-u:hover::after { transform: scaleX(1); }
+}
+
+.zoom-wrap { overflow: hidden; }
+.zoom-wrap > * { transition: transform 1.1s var(--ease); will-change: transform; }
+.group:hover .zoom-wrap > * { transform: scale(1.07); }
+
+/* ambient */
+@keyframes float-y { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }
+.float-slow { animation: float-y 7s ease-in-out infinite; }
+@keyframes sheen { 0% { transform: translateX(-120%) skewX(-18deg); } 60%,100% { transform: translateX(380%) skewX(-18deg); } }
+.sheen-loop { position: relative; overflow: hidden; }
+.sheen-loop::after { content: ''; position: absolute; inset: 0; width: 32%; background: linear-gradient(100deg, transparent, rgba(236,238,240,.3), transparent); animation: sheen 6.5s ease-in-out infinite; pointer-events: none; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.ring-spin { animation: spin-slow 22s linear infinite; }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(40px,-30px,0) scale(1.12); } }
+.aurora { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; animation: drift 16s ease-in-out infinite; }
+@keyframes shimmer-x { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+@keyframes skel { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: #bfc3c8; border-radius: 1rem; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(230,232,234,.7), transparent); animation: skel 1.4s infinite; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* performance on phones: lighter blur, no fixed background repaint */
+@media (max-width: 768px) {
+  .glass { -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); }
+  body { background-attachment: scroll; }
+  .aurora { filter: blur(60px); animation: none; }
+  .gloss-card:hover { transform: none; }
+}
+@media (hover: none) { .gloss-card:hover::after { left: -80%; } .glare { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .gloss-card:hover { transform: none; }
+  .zoom-wrap > * { transform: none !important; }
+  .marquee-track { animation: none; }
+}
+
+/* product page: lift the WhatsApp button above the mobile buy bar */
+@media (max-width: 1023px) { body.pdp .wa-float { bottom: 5.5rem; } }
+
+/* ---- extra motion (opacity/transform only; disabled by reduced-motion rule above) ---- */
+@keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+.stagger-in > * { animation: rise-in .7s var(--ease) both; }
+.stagger-in > *:nth-child(1) { animation-delay: .04s; } .stagger-in > *:nth-child(2) { animation-delay: .1s; }
+.stagger-in > *:nth-child(3) { animation-delay: .16s; } .stagger-in > *:nth-child(4) { animation-delay: .22s; }
+.stagger-in > *:nth-child(5) { animation-delay: .28s; } .stagger-in > *:nth-child(6) { animation-delay: .34s; }
+.stagger-in > *:nth-child(n+7) { animation-delay: .4s; }
+/* buttons: soft press ripple */
+.btn::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; margin: -60% 0 0 -60%; border-radius: 9999px; background: rgba(230,232,234,.35); transform: scale(.6); opacity: 0; pointer-events: none; }
+.btn:active::before { animation: ripple .55s var(--ease); }
+/* cards, inputs, nav: gentle lifts */
+.field:hover { border-color: rgba(29,33,38,.25); }
+.field:focus { transform: translateY(-1px); }
+nav a, footer a { transition: color .3s, transform .3s var(--ease); }
+footer a:hover { transform: translateX(3px); }
+img.reveal-img { animation: pop-in .8s var(--ease) both; }
+.chip { transition: transform .3s var(--ease), box-shadow .3s; }
+.chip:hover { transform: translateY(-1px); }
+
+/* ---- Fresh Pastel (the default look), elevated ----
+   Crisp white surfaces with layered soft shadows, a glassy floating header, a deep-charcoal announcement bar, soft
+   spotlights on the mint product tiles and a richer red action colour with a gentle glow.
+   Colours, gradients, shadows and radii only. No size, spacing, border width or type metric changes here, so every
+   layout and alignment stays exactly where it was. Bento and Sport override these rules further down. ---- */
+body {
+  background-color: #fcfaf7;
+  background-image:
+    radial-gradient(900px 520px at 92% -8%, rgba(190,234,214,.5), transparent 60%),
+    radial-gradient(800px 480px at -8% 38%, rgba(255,214,192,.42), transparent 60%),
+    radial-gradient(700px 420px at 100% 96%, rgba(214,204,247,.42), transparent 60%);
+  background-attachment: scroll;
+}
+.aurora, .glare { display: none !important; }
+
+/* surfaces: white, hairline edge, soft layered shadow. Cards lift and deepen on hover. */
+.glass { background: rgba(255,255,255,.88); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--e-line); box-shadow: var(--e-sh-1); border-radius: 18px; }
+.glass-dark { background: rgba(255,255,255,.07); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; }
+.gloss-card { background: #ffffff; border: 1px solid var(--e-line); border-radius: 18px; box-shadow: var(--e-sh-1); transition: transform .55s var(--ease), box-shadow .55s var(--ease), border-color .3s; }
+.gloss-card::before, .gloss-card::after, .sheen-loop::after { display: none; }
+.gloss-card:hover { transform: translateY(-5px); box-shadow: var(--e-sh-3); border-color: var(--e-line-2); }
+.gloss-card:hover .zoom-wrap > * { transform: scale(1.05); }
+/* menus and the mobile drawer float above the page, so they get a stronger shadow */
+.glass[role="menu"], aside.glass { box-shadow: var(--e-sh-3); }
+
+/* buttons: red with a soft top light and glow, charcoal with depth, lilac ghost with a hairline (inset, so sizes never change) */
+.btn::after { display: none; }
+.btn-primary { background: linear-gradient(180deg, #ef3a43 0%, #e5232d 55%, #d41f29 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 1px 2px rgba(140,12,20,.28), var(--e-red-glow); }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #f24a52 0%, #e8262f 55%, #d8202a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 1px 2px rgba(140,12,20,.28), 0 16px 30px -10px rgba(229,35,45,.72); transform: translateY(-2px); }
+.btn-primary::after { display: block; background: linear-gradient(100deg, transparent, rgba(255,255,255,.32), transparent); }
+.btn-dark { background: linear-gradient(180deg, #2c323b 0%, #161a20 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -10px rgba(22,26,32,.7); }
+.btn-dark:hover:not(:disabled) { background: linear-gradient(180deg, #373e49 0%, #1d2229 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 14px 26px -12px rgba(22,26,32,.75); transform: translateY(-2px); }
+.btn-ghost { background: linear-gradient(180deg, #f8f5ff 0%, #eee9fc 100%); color: rgb(var(--c-ink)); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgba(112,92,206,.14), 0 1px 2px rgba(22,26,32,.04); }
+.btn-ghost:hover:not(:disabled) { background: linear-gradient(180deg, #f2edfe 0%, #e6dffa 100%); box-shadow: inset 0 0 0 1px rgba(112,92,206,.26), 0 8px 16px -10px rgba(112,92,206,.45); }
+
+/* form fields: white, crisp edge, a warm red glow on focus */
+.field { background: #ffffff; border-color: rgba(22,26,32,.14); border-radius: 12px; box-shadow: 0 1px 2px rgba(22,26,32,.04); }
+.field:hover { border-color: rgba(22,26,32,.3); }
+.field:focus { transform: none; background: #ffffff; border-color: #e5232d; box-shadow: 0 0 0 4px rgba(229,35,45,.13), 0 1px 2px rgba(22,26,32,.04); }
+
+/* product and category tiles: a soft light behind the garment, a gentle floor tint, and a gradient on the red accent bar */
+.bg-mint-100, .bg-mint-50 { background-image: radial-gradient(115% 85% at 50% 16%, rgba(255,255,255,.72), rgba(255,255,255,0) 60%), linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(96,190,148,.14)); }
+.rounded-\[2rem\].bg-mint-100 { box-shadow: var(--e-sh-3); }
+.gloss-card > div[aria-hidden].bg-brand-500 { background-image: linear-gradient(90deg, #d41f29 0%, #e5232d 45%, #ff6a71 100%); }
+
+/* announcement bar: deep charcoal with a faint light sweep (the markup already asks for dark with white text) */
+.announce { background: linear-gradient(90deg, #12161b 0%, #272d36 50%, #12161b 100%); color: rgba(255,255,255,.92); }
+.announce .sheen-loop::after { display: block; }
+
+/* hero product stage: a lit backdrop, a soft pedestal disc with halo rings behind the garment (artwork only; a real photo covers it) */
+:root[data-theme="pastel"] .hero-stage { background-image: radial-gradient(88% 56% at 50% 0%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%), linear-gradient(180deg, #eefaf4 0%, #dcf3e7 58%, #c4e7d4 100%); }
+:root[data-theme="pastel"] .hero-stage::before { content: ''; position: absolute; left: 50%; top: 46%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 32%, rgba(255,255,255,.96), rgba(255,255,255,.55) 58%, rgba(255,255,255,.14) 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 0 0 24px rgba(255,255,255,.2), 0 0 0 25px rgba(255,255,255,.5), 0 46px 70px -36px rgba(30,120,84,.32); pointer-events: none; }
+/* product cards: a lighter pedestal behind each garment */
+:root[data-theme="pastel"] .gloss-card .zoom-wrap[class*="aspect-"]::before { content: ''; position: absolute; left: 50%; top: 48%; width: 76%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.9), rgba(255,255,255,.4) 62%, rgba(255,255,255,0) 100%); pointer-events: none; }
+
+/* hero: the three coloured balls behind the product tile become soft glows instead of toy-like discs */
+.hero-layer.rounded-full[aria-hidden] { filter: blur(14px); opacity: .5; }
+
+/* home banner, until the first banner is uploaded in Admin: deep charcoal with a red glow and faint sport stripes behind the logo */
+section[aria-label="Featured banners"] .bg-cement-200 {
+  background-color: #14181d;
+  background-image:
+    radial-gradient(56% 78% at 50% 52%, rgba(229,35,45,.34), rgba(229,35,45,0) 70%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 2px, rgba(255,255,255,0) 2px 28px),
+    linear-gradient(135deg, #1c2128, #0e1115);
+}
+@media (prefers-reduced-motion: reduce) { .announce .sheen-loop::after { display: none; } }
+
+/* footer: the lilac band fades in from the page, with a hairline at its top edge; the newsletter card floats */
+footer.bg-lilac-100 { background-image: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(214,204,247,.3) 100%); box-shadow: inset 0 1px 0 rgba(112,92,206,.12); }
+footer .bg-white\/80 { background: rgba(255,255,255,.92); box-shadow: var(--e-sh-2); }
+
+.skeleton { background: #f1eae1; }
+.text-signal { background: none; color: #c91a24; -webkit-text-fill-color: currentColor; animation: none; }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; font-weight: 600; color: #a4141d; }
+.eyebrow::before { display: none; }
+.label { text-transform: none; letter-spacing: 0; font-size: .85rem; color: #3b424a; }
+.chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.skeleton::after { background: rgba(255,255,255,.6); }
+.uppercase { text-transform: none; }
+[class*="tracking-["] { letter-spacing: 0; }
+[class*="backdrop-blur"] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* custom T-shirts: the "how it works" number panel had no width in its grid column and collapsed to nothing; it now fills the column (as Bento already did) */
+main section .glass.aspect-square { width: 100%; }
+/* typography: Geist throughout, a modern geometric-grotesk. Large headlines are set tight, small titles only a touch,
+   paragraphs break evenly, figures stay lining. Em-based, so every size tightens in proportion. */
+p { text-wrap: pretty; }
+body { font-feature-settings: "kern" 1, "liga" 1; }
+.font-display, .h-display { font-variant-numeric: lining-nums; font-feature-settings: "calt" 1, "kern" 1; letter-spacing: -0.014em; }
+h1.font-display, h2.font-display, .h-display { letter-spacing: -0.028em; }
+:root[data-theme="pastel"] #hero-title { letter-spacing: -0.034em; }
+/* reviews marquee must never widen the page */
+.marquee { overflow: hidden; }
+
+/* ---- Fresh pastel: dark chips become soft tints so they stay readable ---- */
+.chip.bg-ink, .chip.bg-ink\/85 { background: #dcd3f8; color: #1d2126; }
+
+/* ---- 3D card flip (shop product cards): hover on mouse, or the Details toggle on touch ---- */
+.flip-scene { perspective: 1400px; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform .75s var(--ease); }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) { .flip-scene:hover .flip-inner { transform: rotateY(180deg); } }
+.flip-front, .flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* ---- Scroll-linked rise for cards (CSS scroll timeline; browsers without it simply show the cards) ---- */
+@supports (animation-timeline: view()) {
+  @keyframes scroll-rise { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
+  .scroll-rise { animation: scroll-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-rise { animation: none; } .flip-inner { transition: none; } }
+
+/* ---- Hero depth layers: --px / --py (-0.5..0.5) set by the pointer; --d is each layer's depth ---- */
+.hero-layer { transform: translate3d(calc(var(--px, 0) * var(--d, 0) * 1px), calc(var(--py, 0) * var(--d, 0) * 1px), 0); transition: transform .7s var(--ease); will-change: transform; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .hero-layer { transform: none; } }
+
+/* ---- About & Home motion (opacity/transform only) ---- */
+@keyframes about-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.about-float { animation: about-bob 9s ease-in-out infinite; }
+@keyframes hero-sheen { 0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateX(260%) skewX(-18deg); opacity: 0; } }
+.hero-sheen { background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%); animation: hero-sheen 1.8s var(--ease) 1.1s both; }
+@media (prefers-reduced-motion: reduce) { .about-float, .hero-sheen { animation: none; } .hero-sheen { display: none; } }
+
+/* =====================================================================
+   BENTO THEME (Apple Keynote-inspired). Active only under <html data-theme="bento">.
+   The same pages, copy, routes and logic as Fresh Pastel. This block changes the tokens and surfaces only:
+   white 28px tiles on a light grey ground, one black tile in the hero, flat red actions, Geist type.
+   Nothing here changes a text, price, image, route or form.
+   ===================================================================== */
+:root[data-theme="bento"] {
+  --c-brand-50: 255 241 241;
+  --c-brand-100: 255 223 224;
+  --c-brand-200: 252 189 191;
+  --c-brand-300: 247 135 140;
+  --c-brand-400: 238 74 80;
+  --c-brand-500: 227 30 38;
+  --c-brand-600: 196 23 30;
+  --c-brand-700: 163 18 26;
+  --c-brand-800: 122 13 19;
+  --c-brand-900: 82 10 14;
+  --c-ink: 5 8 8;
+  --c-ink-700: 27 32 32;
+  --c-ink-600: 51 58 58;
+  --c-ink-500: 75 82 84;
+  --c-ink-400: 94 100 102;
+  --c-pearl: 245 245 247;
+  --c-pearl-100: 237 237 240;
+  --c-pearl-200: 226 226 231;
+  --c-cement-50: 255 255 255;
+  --c-cement-100: 255 255 255;
+  --c-cement-200: 245 245 247;
+  --c-cement-300: 237 237 240;
+  --c-cement-400: 226 226 231;
+  --c-cement-500: 201 201 206;
+  --c-moon-50: 255 255 255;
+  --c-moon-100: 255 255 255;
+  --c-moon-200: 245 245 247;
+  --c-moon-300: 237 237 240;
+  --c-moon-400: 226 226 231;
+  --c-moon-500: 201 201 206;
+  --c-mint-50: 245 245 247;
+  --c-mint-100: 237 237 240;
+  --c-mint-200: 226 226 231;
+  --c-mint-300: 207 207 214;
+  --c-peach-50: 255 245 245;
+  --c-peach-100: 253 235 236;
+  --c-peach-200: 250 211 214;
+  --c-peach-300: 247 182 187;
+  --c-lilac-50: 247 247 249;
+  --c-lilac-100: 237 237 240;
+  --c-lilac-200: 226 226 231;
+  --c-lilac-300: 207 207 214;
+  --c-sky-50: 245 245 247;
+  --c-sky-100: 237 237 240;
+  --c-sky-200: 226 226 231;
+  --c-butter-50: 245 245 247;
+  --c-butter-100: 237 237 240;
+  --c-butter-200: 226 226 231;
+  --c-grey: 138 138 144;
+  --ff-display: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-sans: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --rad-2xl: 20px;
+  --rad-3xl: 28px;
+  --sh-lift: 0 18px 40px -28px rgba(5,8,8,.3);
+  --sh-gloss: none;
+  --sh-red: none;
+  --red: #e31e26;
+}
+:root[data-theme="bento"] body { background-color: #f5f5f7; background-image: none; }
+:root[data-theme="bento"] ::selection { background: rgba(227,30,38,.18); }
+:root[data-theme="bento"] :is(h1, h2, h3) { font-weight: 600; }
+:root[data-theme="bento"] .h-display { letter-spacing: -0.035em; line-height: 1.02; }
+:root[data-theme="bento"] .eyebrow { font-family: var(--ff-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #c4171e; }
+:root[data-theme="bento"] .label { font-family: var(--ff-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #4b5254; }
+
+/* buttons: flat fills, one radius (pill), no resting shadow */
+:root[data-theme="bento"] .btn { font-weight: 600; }
+:root[data-theme="bento"] .btn-primary { background: #e31e26; color: #fff; box-shadow: none; }
+:root[data-theme="bento"] .btn-primary:hover:not(:disabled) { background: #c4171e; box-shadow: none; }
+:root[data-theme="bento"] .btn-dark { background: #050808; color: #fff; box-shadow: none; }
+:root[data-theme="bento"] .btn-dark:hover:not(:disabled) { background: #1b2020; }
+:root[data-theme="bento"] .btn-ghost { background: #f5f5f7; color: #050808; box-shadow: none; }
+:root[data-theme="bento"] .btn-ghost:hover:not(:disabled) { background: #ededf0; }
+
+/* surfaces: white tiles, no borders at rest, soft lift on hover */
+:root[data-theme="bento"] .gloss-card { background: #fff; border: 0; border-radius: var(--rad-3xl); box-shadow: none; }
+:root[data-theme="bento"] .gloss-card:hover { box-shadow: var(--sh-lift); }
+:root[data-theme="bento"] .glass { background: #fff; border: 0; border-radius: var(--rad-2xl); box-shadow: none; }
+:root[data-theme="bento"] .glass-dark { background: #050808; border: 0; box-shadow: none; }
+:root[data-theme="bento"] .field { background: #fff; color: #050808; border: 1px solid #8a8a90; border-radius: 14px; box-shadow: none; }
+:root[data-theme="bento"] .field:hover { border-color: #5e6466; }
+:root[data-theme="bento"] .field:focus { background: #fff; border-color: #e31e26; box-shadow: 0 0 0 4px rgba(227,30,38,.16); }
+:root[data-theme="bento"] .chip { background: #f5f5f7; color: #050808; }
+:root[data-theme="bento"] .chip.bg-ink { background: #050808; color: #fff; }
+:root[data-theme="bento"] .announce { background: #050808; color: #fff; }
+:root[data-theme="bento"] .skeleton { background: #ededf0; }
+:root[data-theme="bento"] .metal { background: #1b2020; }
+:root[data-theme="bento"] header .container-x > div { background: #fff; border-radius: 999px; box-shadow: none; }
+
+/* page tiles: each top-level section of a page is a white tile; cards inside a tile sit on the light grey */
+:root[data-theme="bento"] main > div > section { background: #fff; border-radius: var(--rad-3xl); margin-block: 12px; }
+:root[data-theme="bento"] main > div > section:not(.section) { padding-block: 20px; }
+:root[data-theme="bento"] main > div > section .glass { background: #f5f5f7; }
+
+/* home hero: a white text tile beside a black tile for the featured product */
+:root[data-theme="bento"] section[aria-labelledby="hero-title"] { background: none; border-radius: 0; margin-block: 0; padding-block: 12px; gap: 12px; }
+:root[data-theme="bento"] section[aria-labelledby="hero-title"] > div:first-child { background: #fff; border-radius: var(--rad-3xl); padding: clamp(24px, 4vw, 56px); }
+:root[data-theme="bento"] section[aria-labelledby="hero-title"] > div:nth-child(2) { background: #050808; border-radius: var(--rad-3xl); overflow: hidden; min-height: 420px; }
+:root[data-theme="bento"] section[aria-labelledby="hero-title"] .hero-layer[aria-hidden="true"] { display: none; }
+:root[data-theme="bento"] section[aria-labelledby="hero-title"] .aspect-\[4\/5\] { background: transparent; }
+
+/* black signature tiles (admin sidebar and any section marked bento-dark) */
+:root[data-theme="bento"] .bento-dark { background: #050808; color: #fff; border: 0; border-radius: var(--rad-3xl); box-shadow: none; }
+:root[data-theme="bento"] .bento-dark .text-ink { color: #fff; }
+:root[data-theme="bento"] .bento-dark :is(.text-ink-400, .text-ink-500, .text-ink-600) { color: #c9cdcf; }
+:root[data-theme="bento"] .bento-dark .text-brand-600 { color: #ff6b71; }
+:root[data-theme="bento"] .bento-dark a:not(.btn-primary):hover { background: rgba(255,255,255,.08); }
+
+/* Bento tints are neutral, the banner has no shade gradient, the process panel fills its column (pastel unchanged) */
+:root[data-theme="bento"] span.bg-gradient-to-t { display: none; }
+:root[data-theme="bento"] .chip.bg-lilac-200 { background: #050808; color: #fff; }
+:root[data-theme="bento"] main section .glass.aspect-square { width: 100%; }
+:root[data-theme="bento"] .h-display { line-height: 1.05; }
+
+/* the default look's soft spotlights, glows and sweeps do not apply to Bento */
+:root[data-theme="bento"] :is(.bg-mint-100, .bg-mint-50), :root[data-theme="bento"] footer.bg-lilac-100, :root[data-theme="bento"] .gloss-card > div[aria-hidden].bg-brand-500 { background-image: none; }
+:root[data-theme="bento"] .btn-primary::after, :root[data-theme="bento"] .announce .sheen-loop::after { display: none; }
+:root[data-theme="bento"] section[aria-label="Featured banners"] .bg-cement-200 { background-color: rgb(var(--c-cement-200)); background-image: none; }
+:root[data-theme="bento"] :is(.rounded-\[2rem\].bg-mint-100, footer .bg-white\/80, .glass[role="menu"], aside.glass) { box-shadow: none; }
+
+/* motion: tiles assemble from the top, scaling 0.92 to 1, as they enter the screen (opacity and transform only) */
+@supports (animation-timeline: view()) {
+  @keyframes bento-rise { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: none; } }
+  :root[data-theme="bento"] main > div > section { animation: bento-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+
+
+/* ---- Dynamic island header: a floating pill that compacts once the page scrolls ---- */
+.island { transition: padding .5s var(--ease), box-shadow .5s var(--ease); background-color: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: 0 0 0 1px rgba(22,26,32,.06), 0 14px 34px -18px rgba(22,26,32,.3); }
+.island.is-compact { box-shadow: 0 0 0 1px rgba(22,26,32,.07), 0 18px 38px -18px rgba(22,26,32,.38); }
+.island.is-compact { padding-top: .375rem; padding-bottom: .375rem; padding-left: .75rem; padding-right: .75rem; }
+.island.is-compact .island-tagline { display: none; }
+
+/* ---- Dot grid behind every page, both themes; sits under all content ---- */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(22,26,32,.065) 1px, transparent 1.4px); background-size: 22px 22px; }
+
+/* ---- Loader: three bouncing dots in the logo red ---- */
+@keyframes dot-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
+.dot-bounce { animation: dot-bounce 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dot-bounce { animation: none; } }
+
+/* ---- Intro wordmark: a light sweep runs across the letters (static under reduced motion) ---- */
+@keyframes text-sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.text-shimmer { background-image: linear-gradient(100deg, #1d2126 38%, #a7adb3 50%, #1d2126 62%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: text-sweep 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .text-shimmer { animation: none; } }
+
+/* ---- Founder section: a light sheen crosses the photo, a shimmer runs across the name and role (still under reduced motion) ---- */
+@keyframes founder-sheen { 0%, 12% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+.founder-sheen { background-image: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%); background-size: 260% 100%; background-repeat: no-repeat; animation: founder-sheen 5s ease-in-out infinite; }
+@keyframes founder-text { 0% { background-position: 120% 0; } 60%, 100% { background-position: -20% 0; } }
+.founder-shimmer { background-image: linear-gradient(100deg, currentColor 40%, rgba(255, 255, 255, 0.9) 50%, currentColor 60%); background-size: 250% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: founder-text 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .founder-sheen { display: none; } .founder-shimmer { animation: none; background: none; -webkit-text-fill-color: currentColor; } }
+
+/* Nav bar: items settle in one after another; a brand underline draws in on hover. Off under reduced motion. */
+.nav-item { animation: nav-in .7s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
+.nav-item::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 999px; background: var(--red); transform: scaleX(0); transform-origin: left center; transition: transform .5s var(--ease); pointer-events: none; }
+.nav-item:hover::after, .nav-item:focus-visible::after { transform: scaleX(1); }
+.nav-item[aria-current="page"]::after { display: none; }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-item, .nav-item::after { animation: none; transition: none; } }
+
+/* =====================================================================
+   SPORT THEME (black and signal red, condensed Anton headings). Active only under <html data-theme="sport">.
+   The same pages, copy, routes, layout and logic as Fresh Pastel. This block changes colours, surfaces and type only:
+   a black ground, white type, white product tiles, flat red actions, Anton display headings, uppercase buttons.
+   Nothing here changes a text, price, image, route or form.
+   ===================================================================== */
+:root[data-theme="sport"] {
+  --c-brand-50: 255 238 239;
+  --c-brand-100: 255 214 216;
+  --c-brand-200: 255 178 181;
+  --c-brand-300: 255 122 127;
+  --c-brand-400: 240 58 66;
+  --c-brand-500: 229 35 45;
+  --c-brand-600: 255 74 82;
+  --c-brand-700: 190 22 31;
+  --c-brand-800: 140 16 23;
+  --c-brand-900: 96 10 16;
+  --c-ink: 245 245 245;
+  --c-ink-700: 232 232 232;
+  --c-ink-600: 212 212 212;
+  --c-ink-500: 163 163 163;
+  --c-ink-400: 128 128 128;
+  --c-pearl: 10 10 10;
+  --c-pearl-100: 18 18 18;
+  --c-pearl-200: 28 28 28;
+  --c-cement-50: 20 20 20;
+  --c-cement-100: 26 26 26;
+  --c-cement-200: 34 34 34;
+  --c-cement-300: 44 44 44;
+  --c-cement-400: 60 60 60;
+  --c-cement-500: 90 90 90;
+  --c-moon-50: 20 20 20;
+  --c-moon-100: 26 26 26;
+  --c-moon-200: 34 34 34;
+  --c-moon-300: 44 44 44;
+  --c-moon-400: 60 60 60;
+  --c-moon-500: 90 90 90;
+  --c-mint-50: 22 22 22;
+  --c-mint-100: 30 30 30;
+  --c-mint-200: 40 40 40;
+  --c-mint-300: 56 56 56;
+  --c-peach-50: 24 20 20;
+  --c-peach-100: 34 24 24;
+  --c-peach-200: 48 30 30;
+  --c-peach-300: 72 40 40;
+  --c-lilac-50: 22 22 22;
+  --c-lilac-100: 22 22 22;
+  --c-lilac-200: 36 36 36;
+  --c-lilac-300: 52 52 52;
+  --c-sky-50: 22 22 22;
+  --c-sky-100: 30 30 30;
+  --c-sky-200: 40 40 40;
+  --c-butter-50: 22 22 22;
+  --c-butter-100: 30 30 30;
+  --c-butter-200: 40 40 40;
+  --c-grey: 128 128 128;
+  --ff-display: Anton, Impact, "Arial Narrow", sans-serif;
+  --ff-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-mono: Inter, system-ui, sans-serif;
+  --rad-2xl: 14px;
+  --rad-3xl: 20px;
+  --sh-lift: 0 22px 40px -24px rgba(0,0,0,.9);
+  --sh-gloss: none;
+  --sh-red: 0 14px 28px -14px rgba(229,35,45,.7);
+  --red: #e5232d;
+  --ink: #f5f5f5;
+  --silver: #262626;
+}
+
+/* the default look's soft spotlights, glows and sweeps do not apply to Sport */
+:root[data-theme="sport"] :is(.bg-mint-100, .bg-mint-50), :root[data-theme="sport"] footer.bg-lilac-100, :root[data-theme="sport"] .gloss-card > div[aria-hidden].bg-brand-500 { background-image: none; }
+:root[data-theme="sport"] .btn-primary::after, :root[data-theme="sport"] .announce .sheen-loop::after { display: none; }
+:root[data-theme="sport"] section[aria-label="Featured banners"] .bg-cement-200 { background-color: rgb(var(--c-cement-200)); background-image: none; }
+:root[data-theme="sport"] .hero-layer.rounded-full[aria-hidden] { filter: none; opacity: 1; }
+:root[data-theme="sport"] :is(.rounded-\[2rem\].bg-mint-100, footer .bg-white\/80) { box-shadow: none; }
+:root[data-theme="sport"] .island { background-color: #111; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="sport"] .glass[role="menu"], :root[data-theme="sport"] aside.glass { box-shadow: none; }
+
+/* Ground: black with a faint red glow in the top corner; dot grid turns to light dots */
+:root[data-theme="sport"] body { background-color: #0a0a0a; background-image: radial-gradient(900px 500px at 100% -10%, rgba(229,35,45,.16), transparent 60%); background-attachment: scroll; }
+:root[data-theme="sport"] body::before { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px); }
+:root[data-theme="sport"] ::selection { background: rgba(229,35,45,.5); color: #fff; }
+
+/* Dark surfaces reset the text tokens to light, so anything placed on them stays readable */
+:root[data-theme="sport"] :is(.glass, .glass-dark, .announce, .btn-dark, .btn-primary, .metal, .bento-dark) {
+  --c-ink: 245 245 245; --c-ink-700: 232 232 232; --c-ink-600: 212 212 212; --c-ink-500: 163 163 163; --c-ink-400: 128 128 128;
+  color: #f5f5f5;
+}
+:root[data-theme="sport"] .glass { background: rgba(22,22,22,.92); border: 1px solid rgba(255,255,255,.08); box-shadow: none; border-radius: var(--rad-2xl); }
+:root[data-theme="sport"] .glass-dark { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); box-shadow: none; }
+:root[data-theme="sport"] .metal { background: linear-gradient(135deg, #1c1c1c 0%, #0a0a0a 100%); }
+:root[data-theme="sport"] .skeleton { background: #1e1e1e; }
+:root[data-theme="sport"] .announce { background: #000; color: #fff; }
+:root[data-theme="sport"] header .container-x > div { background: #111; box-shadow: 0 10px 30px -18px rgba(0,0,0,.9); }
+:root[data-theme="sport"] .island { box-shadow: 0 10px 30px -18px rgba(0,0,0,.9); }
+
+/* Light tiles (product cards, white panels, form boxes) keep dark type: the tokens flip back inside them */
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) {
+  --c-ink: 10 10 10; --c-ink-700: 20 20 20; --c-ink-600: 40 40 40; --c-ink-500: 84 84 84; --c-ink-400: 118 118 118;
+  --c-cement-50: 255 255 255; --c-cement-100: 246 246 246; --c-cement-200: 236 236 236; --c-cement-300: 224 224 224; --c-cement-400: 208 208 208;
+  --c-brand-600: 199 24 34;
+  color: #0a0a0a;
+}
+:root[data-theme="sport"] .gloss-card { background: #fff; border: 0; border-radius: var(--rad-3xl); box-shadow: none; }
+:root[data-theme="sport"] .gloss-card:hover { box-shadow: var(--sh-lift); }
+:root[data-theme="sport"] .gloss-card::before, :root[data-theme="sport"] .gloss-card::after { display: none; }
+:root[data-theme="sport"] .bg-white { background-color: #fff; }
+:root[data-theme="sport"] .bg-ink { background-color: #0a0a0a; }
+:root[data-theme="sport"] :is(.bg-ink\/50, .bg-ink\/55, .bg-ink\/60) { background-color: rgba(0,0,0,.6); }
+
+/* Buttons: flat red, white or outlined; uppercase labels with small corners */
+:root[data-theme="sport"] .btn { border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+:root[data-theme="sport"] .btn-primary { background: #e5232d; color: #fff; box-shadow: none; }
+:root[data-theme="sport"] .btn-primary:hover:not(:disabled) { background: #c81a24; box-shadow: none; }
+:root[data-theme="sport"] .btn-dark { background: #fff; color: #0a0a0a; box-shadow: none; }
+:root[data-theme="sport"] .btn-dark:hover:not(:disabled) { background: #e6e6e6; }
+:root[data-theme="sport"] .btn-ghost { background: rgba(255,255,255,.06); color: #f5f5f5; border: 1px solid rgba(255,255,255,.2); box-shadow: none; }
+:root[data-theme="sport"] .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+
+/* Fields: dark boxes with a red focus ring */
+:root[data-theme="sport"] .field { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.16); color: #f5f5f5; box-shadow: none; }
+:root[data-theme="sport"] .field:hover { border-color: rgba(255,255,255,.3); }
+:root[data-theme="sport"] .field:focus { background: rgba(255,255,255,.07); border-color: #e5232d; box-shadow: 0 0 0 4px rgba(229,35,45,.25); }
+:root[data-theme="sport"] .gloss-card .field, :root[data-theme="sport"] .bg-white .field { background: #fff; border-color: rgba(0,0,0,.18); color: #0a0a0a; }
+
+/* Type: Anton for display, Inter for everything else. Headings are capitals, as on the sample. */
+:root[data-theme="sport"] .font-display { font-weight: 400; letter-spacing: .01em; }
+:root[data-theme="sport"] .h-display { font-family: var(--ff-display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .98; }
+:root[data-theme="sport"] .eyebrow { font-family: var(--ff-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ff4a52; }
+:root[data-theme="sport"] .eyebrow::before { display: none; }
+:root[data-theme="sport"] .label { font-family: var(--ff-sans); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a3a3a3; }
+:root[data-theme="sport"] .text-brand-600, :root[data-theme="sport"] .text-signal { color: #ff4a52; }
+:root[data-theme="sport"] .text-shimmer { background-image: linear-gradient(100deg, #f5f5f5 38%, #e5232d 50%, #f5f5f5 62%); }
+:root[data-theme="sport"] :is(h1, h2) { text-transform: uppercase; }
+/* Light tiles set dark type on their own text tokens (explicit, so it holds in every build) */
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) :is(.text-ink, [class*="text-ink/"]) { color: #0a0a0a; }
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) .text-ink-700 { color: #141414; }
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) .text-ink-600 { color: #282828; }
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) :is(.text-ink-500) { color: #545454; }
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) :is(.text-ink-400) { color: #767676; }
+:root[data-theme="sport"] :is(.gloss-card, .bg-white, [class*="bg-white/"]) .placeholder\:text-ink-400::placeholder { color: #767676; }
+/* Tinted chips and buttons (lilac, mint, peach, sky, butter, cement) are dark in this theme: their text stays light even inside a white tile */
+:root[data-theme="sport"] :is([class*="bg-lilac-"], [class*="bg-mint-"], [class*="bg-peach-"], [class*="bg-sky-"], [class*="bg-butter-"]) { color: #f5f5f5; }
+:root[data-theme="sport"] :is([class*="bg-lilac-"], [class*="bg-mint-"], [class*="bg-peach-"], [class*="bg-sky-"], [class*="bg-butter-"]).text-ink { color: #f5f5f5; }
+:root[data-theme="sport"] :is([class*="bg-cement-"], .bg-ink) { color: #f5f5f5; }
+:root[data-theme="sport"] :is([class*="bg-cement-"], .bg-ink).text-ink { color: #f5f5f5; }
