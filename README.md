@@ -68,7 +68,7 @@ npm run dev                          # storefront on http://localhost:5173
 6. When you have the keys, open **Admin → System status → Also test Razorpay and email keys** to confirm they work.
 
 ## 4. Deploy to Vercel
-Push to GitHub, then Vercel → Add New → Project → import the repository. Vercel reads the Vite settings and `vercel.json` (build `vite build`, output `dist`, SPA routing, security headers). Each file in `api/` becomes a function at `/api/<name>`; it runs the code in `server/` through `server/adapter.ts`. The Vercel build skips the TypeScript check so a deploy is not blocked by it; run `npm run typecheck` on your computer before you push.
+Push to GitHub, then Vercel → Add New → Project → import the repository. Vercel reads the Vite settings and `vercel.json` (build `vite build`, output `dist`, SPA routing, security headers). All 16 endpoints are served by **one** Vercel function, `api/router.ts`: `vercel.json` rewrites `/api/<name>` (and `/sitemap.xml`, `/robots.txt`) to `/api/router?route=<name>`, and the router runs the matching code from `server/` (the list is `server/routes.ts`, the glue is `server/adapter.ts`). The URLs are unchanged, including the Razorpay webhook and the cron path. It is one function because **the free Hobby plan allows only 12 functions per deployment and every file in `api/` counts as one**; `npm run test:logic` fails if `api/` grows past 12. To add an endpoint, write `server/<name>.ts` (exporting `handler`) and add it to `server/routes.ts`. The Vercel build skips the TypeScript check so a deploy is not blocked by it; run `npm run typecheck` on your computer before you push.
 
 ### First deploy, step by step
 1. **GitHub:** put the project in a GitHub repository (`.env` is git-ignored, so your keys are not uploaded).
@@ -133,7 +133,7 @@ Orders flagged **Needs attention** in Admin → Orders always explain why in the
 ## 5. Where things are
 - `src/` is the storefront, with `pages/admin/` for the admin dashboard. `src/index.css` holds the glossy theme (`.glass`, `.gloss-card`, `.btn-*`). `src/components/motion.tsx` holds the reusable animations.
 - `shared/shipping.ts` holds the shipping rules, used by both the browser and the server.
-- `api/` has one entry file per serverless function (16 endpoints). `server/` has the function code (Razorpay, email, newsletter, enquiries, admin orders). `supabase/migrations/` has the SQL.
+- `api/router.ts` is the single serverless function; `server/routes.ts` lists the 16 endpoints it serves. `server/` has the function code (Razorpay, email, newsletter, enquiries, admin orders). `supabase/migrations/` has the SQL.
 - `public/` has the logo files made from the logo you sent.
 
 ## 6. Assumptions and gaps (please review)

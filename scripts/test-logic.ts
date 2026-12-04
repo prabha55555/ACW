@@ -10,7 +10,12 @@ import { checkEnv } from '../shared/envSpec';
 import { garmentFor } from '../src/lib/placeholder';
 import { SAMPLE_PRODUCTS, SIZES } from './sample-products';
 
-let n = 0; const t = (name: string, fn: () => void) => { fn(); n++; console.log('ok -', name); };
+let n = 0; const pending: Promise<void>[] = [];
+const t = (name: string, fn: () => void | Promise<void>) => {
+  const r = fn();
+  if (r instanceof Promise) pending.push(r.then(() => { n++; console.log('ok -', name); }));
+  else { n++; console.log('ok -', name); }
+};
 const day = 86400000; const NOW = Date.parse('2026-10-24T00:00:00Z');
 
 // ---- pricing ----
@@ -146,4 +151,37 @@ t('example catalogue: valid slugs, unique, prices below MRP, every garment type 
   for (const k of ['tee', 'oversize', 'polo', 'active', 'hoodie', 'jacket', 'tank', 'shorts', 'pants']) assert.ok(kinds.has(k as never), 'no sample product draws as ' + k);
 });
 
+// ---- Vercel deployment shape ----
+t('deploy: api/ holds at most 12 function files (the free Hobby plan refuses more), and vercel.json only names files that exist', () => {
+  const fns = fs.readdirSync('api').filter((f) => /\.(ts|js|mjs)$/.test(f));
+  assert.ok(fns.length >= 1 && fns.length <= 12, `api/ has ${fns.length} files; each one is a Vercel function and Hobby allows 12. Add endpoints to server/routes.ts instead.`);
+  const v = JSON.parse(fs.readFileSync('vercel.json', 'utf8')) as { functions?: Record<string, unknown> };
+  for (const f of Object.keys(v.functions ?? {})) assert.ok(fs.existsSync(f), `vercel.json names ${f}, which does not exist`);
+});
+t('deploy: every server handler is routed, and robots, sitemap and /api/* are rewritten to the router', async () => {
+  const { ROUTES } = await import('../server/routes');
+  const handlers = fs.readdirSync('server').filter((f) => f.endsWith('.ts') && !f.startsWith('_') && !['adapter.ts', 'types.ts', 'routes.ts'].includes(f)).map((f) => f.replace(/\.ts$/, '')).sort();
+  assert.deepEqual(Object.keys(ROUTES).sort(), handlers);
+  const rw = (JSON.parse(fs.readFileSync('vercel.json', 'utf8')) as { rewrites: { source: string; destination: string }[] }).rewrites;
+  const dest = (src: string) => rw.find((r) => r.source === src)?.destination;
+  assert.equal(dest('/sitemap.xml'), '/api/router?route=sitemap');
+  assert.equal(dest('/robots.txt'), '/api/router?route=robots');
+  assert.equal(dest('/api/:path*'), '/api/router?route=:path*');
+  assert.ok(rw.findIndex((r) => r.source === '/api/:path*') < rw.findIndex((r) => r.destination === '/index.html'), 'the SPA fallback must come last');
+});
+t('deploy: the router answers an unknown endpoint with 404 and runs a known one', async () => {
+  const router = (await import('../api/router')).default;
+  const call = async (url: string) => {
+    let status = 0; let body = '';
+    const req = Object.assign((async function* () { /* no body */ })(), { url, method: 'GET', headers: {} });
+    const res = { statusCode: 200, setHeader() { /* ignored */ }, end(b?: string) { body = String(b ?? ''); } };
+    await router(req as never, res as never); status = res.statusCode; return { status, body };
+  };
+  assert.equal((await call('/api/router?route=nope')).status, 404);
+  assert.equal((await call('/api/router')).status, 404);
+  const robots = await call('/api/router?route=robots');
+  assert.equal(robots.status, 200); assert.match(robots.body, /User-agent/);
+});
+
+await Promise.all(pending);
 console.log(`\n${n} checks passed`);
