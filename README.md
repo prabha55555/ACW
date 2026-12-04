@@ -174,7 +174,7 @@ Orders flagged **Needs attention** in Admin → Orders always explain why in the
 3. Create the Vercel project from the GitHub repository and add every variable (section 4). Deploy.
 4. Razorpay **Test mode**: add the webhook (section 3). Open **Admin → System status → Also test Razorpay and email keys**: everything should say OK.
 5. Work through `TESTING.md`: authentication, RLS with two customer accounts, payments, admin, then the new flows.
-6. Replace the placeholder catalogue (run `npm run seed:samples -- --remove` to delete the 14 example products, then add your real ones with photos), add the founder section, and have the legal pages reviewed (owner items).
+6. Replace the placeholder catalogue (run `npm run seed:samples -- --remove` to delete the 14 example products, then add your real ones with photos), fill in the founder section (Admin → Content → About: name, photo, points), and have the legal pages reviewed (owner items).
 7. Switch to Razorpay **live** keys and the live webhook secret, set `SITE_URL` and `VITE_SITE_URL` to the real domain, redeploy, submit `/sitemap.xml` to Google Search Console.
 
 ### Decisions made for you (change them if the owner disagrees)

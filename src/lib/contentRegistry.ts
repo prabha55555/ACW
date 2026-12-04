@@ -124,11 +124,11 @@ export const FIELDS: Field[] = [
   { key: 'about_p2', group: 'About', type: 'textarea', label: 'About paragraph 2', default: 'Our strengths are quality, a wide product range, customisation, bulk-order capability, competitive pricing and customer-focused service. We serve individuals, companies, schools, sports teams and resellers across India and worldwide.' },
   { key: 'about_p3', group: 'About', type: 'textarea', label: 'About paragraph 3', default: 'Our range covers tees, comfort tees, tank tops, stringers, vests, hoodies, jackets, shorts, hybrid and gym shorts, and track pants in cotton, polyester, dry-fit and blended fabrics.' },
   { key: 'about_image', group: 'About', type: 'image', label: 'About image (defaults to the logo)', default: '/logo.png' },
-  // Founder section (on the About page; hidden until a name is saved)
+  // Founder section (on the About page, centred under the intro; shows a placeholder circle until a photo is saved)
   { key: 'founder_title', group: 'About', type: 'text', label: 'Founder section headline', default: 'The Founder' },
-  { key: 'founder_name', group: 'About', type: 'text', label: 'Founder name (leave empty to hide the section)', default: '' },
+  { key: 'founder_name', group: 'About', type: 'text', label: 'Founder name', default: '' },
   { key: 'founder_role', group: 'About', type: 'text', label: 'Founder role', default: 'CEO, Aureson Apparels' },
-  { key: 'founder_image', group: 'About', type: 'image', label: 'Founder photo (shown in a circle)', default: '', hint: 'Any photo works. The circle crops to a square and keeps the upper part, where faces usually are (1:1, at least 800 × 800 px). Leave empty to show initials.' },
+  { key: 'founder_image', group: 'About', type: 'image', label: 'Founder photo (shown in a circle)', default: '', hint: 'Any photo works. The circle crops to a square and keeps the upper part, where faces usually are (1:1, at least 800 × 800 px). Leave empty to show initials, or a placeholder if no name is set.' },
   { key: 'founder_points', group: 'About', type: 'textarea', label: 'Founder points (one per line)', default: '', hint: 'Each line becomes one bullet point, for example background, experience or what they focus on.' },
   // FAQ
   { key: 'faq_items', group: 'FAQ', type: 'faq', label: 'FAQ questions and answers', default: FAQ_DEFAULT },
